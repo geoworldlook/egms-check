@@ -159,7 +159,8 @@ it, the run reads the existing extracts.
 
 ```bash
 pip install -e ".[stage-b]" ruff
-python -m egmscheck selftest         # offline tests of all modules (the same runs in CI)
+python -m egmscheck selftest         # offline tests of all modules
+pytest -q                            # the same tests, one per module (this runs in CI)
 python -m egmscheck test             # full offline test: fake servers, synthetic data with a known answer
 ruff check .
 ```
