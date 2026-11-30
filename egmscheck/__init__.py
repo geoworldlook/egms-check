@@ -1,4 +1,5 @@
-"""
+"""EGMS Check: does EGMS (Sentinel-1 InSAR, Copernicus) agree with ground measurements, GNSS and levelling?
+
 EGMS Check — czy EGMS (Sentinel-1 InSAR, Copernicus) zgadza się z pomiarem naziemnym: GNSS i niwelacja.
 
 Pakiet to wspólne polecenia projektu (standard GeoWorldLook, D-095):
@@ -12,4 +13,4 @@ Obliczenia są w modułach step_00 … step_09 w katalogu głównym repozytorium
 pakiet ich nie kopiuje, tylko wywołuje. Opis: docs/ARCHITEKTURA.md.
 """
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"

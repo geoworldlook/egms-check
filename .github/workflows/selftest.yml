@@ -22,10 +22,10 @@ jobs:
       - name: Install
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[stage-b]" ruff
+          pip install -e ".[stage-b]" ruff pytest
       - name: Lint (ruff)
         run: ruff check .
       - name: Offline tests (all modules)
         env:
           MPLBACKEND: Agg
-        run: python -m egmscheck selftest
+        run: pytest -q

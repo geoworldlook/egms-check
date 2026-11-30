@@ -3,7 +3,7 @@
 [![selftest](https://github.com/geoworldlook/egms-check/actions/workflows/selftest.yml/badge.svg)](https://github.com/geoworldlook/egms-check/actions/workflows/selftest.yml)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/geoworldlook/egms-check/blob/main/notebooks/EGMS_Check.ipynb)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-1.0.0-green)
+![Version](https://img.shields.io/badge/version-1.0.1-green)
 
 EGMS Check tests the [European Ground Motion Service](https://egms.land.copernicus.eu/) (EGMS, Copernicus) against
 two independent kinds of ground measurement: permanent GNSS stations and state precise levelling. EGMS shows how the
@@ -159,7 +159,8 @@ it, the run reads the existing extracts.
 
 ```bash
 pip install -e ".[stage-b]" ruff
-python -m egmscheck selftest         # offline tests of all modules (the same runs in CI)
+python -m egmscheck selftest         # offline tests of all modules
+pytest -q                            # the same tests, one per module (this runs in CI)
 python -m egmscheck test             # full offline test: fake servers, synthetic data with a known answer
 ruff check .
 ```

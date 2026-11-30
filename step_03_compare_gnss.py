@@ -1,4 +1,5 @@
-"""
+"""Step 3: validation of EGMS L2b against GNSS stations (velocity fit, matching, pre-registered criteria).
+
 ================================================================================
 EGMS Check - KROK 3: WALIDACJA EGMS L2b NA STACJACH GNSS
 ================================================================================

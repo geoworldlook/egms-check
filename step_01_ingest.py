@@ -1,4 +1,5 @@
-"""
+"""Step 1: EGMS API access, product search and download, file manifest with checksums.
+
 ================================================================================
 EGMS Check - KROK 1: DOSTĘP DO API EGMS, WYSZUKANIE I POBRANIE PLIKÓW, MANIFEST
 ================================================================================
