@@ -1,4 +1,5 @@
-"""
+"""Step 8 (stage B): own Sentinel-1 processing (ASF HyP3 + MintPy) at 6/12 days, tied to EGMS.
+
 ================================================================================
 EGMS Check - KROK 8: ETAP B: WŁASNE PRZETWORZENIE SENTINEL-1 (ASF HyP3 + MintPy) CO 6/12 DNI I DOWIĄZANIE DO EGMS
 ================================================================================

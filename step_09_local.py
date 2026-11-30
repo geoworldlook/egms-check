@@ -1,4 +1,5 @@
-"""
+"""Step 9: running the computation on a local computer (no Colab); also the shared self-test runner.
+
 ================================================================================
 EGMS Check - KROK 9: OBLICZENIA NA WŁASNYM KOMPUTERZE (BEZ COLAB)
 ================================================================================

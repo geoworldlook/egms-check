@@ -1,4 +1,5 @@
-"""
+"""Step 7: monitoring: common series format, 6/12-day sampling, time to detect subsidence, figures.
+
 ================================================================================
 EGMS Check - KROK 7: MONITORING: WSPÓLNY FORMAT SZEREGÓW, PRÓBKOWANIE 6/12 DNI, CZAS DO WYKRYCIA OSIADANIA, WYKRESY POKAZU
 ================================================================================

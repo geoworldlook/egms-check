@@ -1,4 +1,5 @@
-"""
+"""Step 6: ground truth: GNSS stations in the area and NRW precise levelling, compared with EGMS vertical motion.
+
 ================================================================================
 EGMS Check - KROK 6: POMIARY NAZIEMNE: STACJE GNSS W OBSZARZE I NIWELACJA NRW
 ================================================================================

@@ -1,4 +1,5 @@
-"""
+"""Step 2: EGMS extracts around GNSS stations and checks of the sign and LOS conventions on the data.
+
 ================================================================================
 EGMS Check - KROK 2: WYCINKI EGMS WOKÓŁ STACJI I KONTROLE KONWENCJI
 ================================================================================

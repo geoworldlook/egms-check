@@ -1,4 +1,5 @@
-"""
+"""Publishing: copies selected results to docs/showcase/ (README, website, blog) and writes the summary JSON.
+
 ================================================================================
 EGMS Check - PUBLIKACJA: WYBRANE WYNIKI DO docs/showcase/ (README, strona, blog)
 ================================================================================

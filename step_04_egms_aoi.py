@@ -1,4 +1,5 @@
-"""
+"""Step 4: EGMS for an area: L2b/L3 search, download plan, L3 reader and velocity map.
+
 ================================================================================
 EGMS Check - KROK 4: EGMS DLA OBSZARU: WYSZUKANIE L2B I L3, PLAN POBRANIA, CZYTNIK L3, MAPA PRĘDKOŚCI
 ================================================================================

@@ -1,6 +1,6 @@
 # EGMS Check — stan i plan
 
-Stan na 2026-11-02, wersja 1.0.0. Jedna strona do orientacji; szczegóły w dokumentach z §6.
+Stan na 2026-11-30, wersja 1.0.1 (1.0.1: tylko testy pytest i angielskie nagłówki modułów; metody i wyniki jak w 1.0.0). Jedna strona do orientacji; szczegóły w dokumentach z §6.
 
 **Najważniejszy wynik:** na 1216 reperach niwelacji państwowej w zachodniej NRW (pomiar niezależny od GNSS) EGMS
 pokazuje tę samą zmianę wysokości co niwelacja: nachylenie 0,96, do −140 mm w 3 lata, w nieckach znak zgodny w 100%.

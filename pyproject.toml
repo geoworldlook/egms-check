@@ -1,6 +1,6 @@
 [project]
 name = "egmscheck"
-version = "1.0.0"
+version = "1.0.1"
 description = "Does EGMS (Copernicus, Sentinel-1 InSAR) agree with the ground? Validation against GNSS and state levelling"
 readme = "README.md"
 license = {file = "LICENSE"}

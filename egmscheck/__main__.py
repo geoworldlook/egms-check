@@ -1,4 +1,5 @@
-"""
+"""Command line for local runs (no Colab): run, publish, self-test, settings.
+
 Polecenia EGMS Check z wiersza poleceń (komputer lokalny, bez Colab):
 
     python -m egmscheck run        [--region R] [--stage-b] [--confirm NAZWA=WARTOŚĆ] [--data-dir DIR] [--dry-run]

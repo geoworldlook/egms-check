@@ -1,4 +1,5 @@
-"""
+"""Step 5: notebook control (setup_runtime, run_task), result registry and the task list; settings in CHECK_CONFIG.
+
 ================================================================================
 EGMS Check - KROK 5: STEROWANIE Z NOTATNIKA, REJESTR NA DYSKU I ZADANIA
 ================================================================================

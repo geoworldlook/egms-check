@@ -3,6 +3,15 @@
 Versions follow semantic versioning (major.minor.patch). Before 1.0.0 the project had no version numbers; the main
 steps are listed at the end with their dates and commits.
 
+## 1.0.1 — 2026-11-30
+
+No change to methods, criteria or results.
+
+- **Tests:** `pytest` runs the offline tests in CI, one test per module (`tests/test_selftest.py`);
+  `python -m egmscheck selftest` works as before.
+- **Module headers:** every module docstring starts with a one-line English summary; the Polish description
+  below it is unchanged.
+
 ## 1.0.0 — 2026-11-02
 
 First version in the GeoWorldLook project standard (decision D-095, `docs/plans/Plan_v3_produkt.md`). Methods,
