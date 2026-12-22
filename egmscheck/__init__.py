@@ -13,4 +13,4 @@ Obliczenia są w modułach step_00 … step_09 w katalogu głównym repozytorium
 pakiet ich nie kopiuje, tylko wywołuje. Opis: docs/ARCHITEKTURA.md.
 """
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"

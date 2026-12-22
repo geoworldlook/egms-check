@@ -3,6 +3,19 @@
 Versions follow semantic versioning (major.minor.patch). Before 1.0.0 the project had no version numbers; the main
 steps are listed at the end with their dates and commits.
 
+## 1.0.2 — 2026-12-22
+
+Descriptions only; no change to methods, criteria or results. Every number below was already in the published tables.
+
+- **README and docs:** the headline also gives the direction agreement for all benchmarks (77%, outside the bowls 75%),
+  not only for the bowls (100%).
+- **Offset to levelling:** no longer called constant. It is −1.2 mm/yr at stable benchmarks, −1.5 in the bowls and −2.2
+  at the others, as `docs/evidence/F10_NRW_niwelacja_EGMS.md` (section 4) already said.
+- **GNSS and levelling** are no longer called “two independent kinds” of measurement: EGMS is calibrated with a GNSS
+  model, only levelling is independent of it.
+- **Showcase notebooks** (and their generator): the Groningen one says that the K3 definition changed after the first
+  test and gives the result of that test; the levelling one gives the 77% and the uneven offset.
+
 ## 1.0.1 — 2026-11-30
 
 No change to methods, criteria or results.

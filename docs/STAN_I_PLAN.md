@@ -1,10 +1,11 @@
 # EGMS Check — stan i plan
 
-Stan na 2026-11-30, wersja 1.0.1 (1.0.1: tylko testy pytest i angielskie nagłówki modułów; metody i wyniki jak w 1.0.0). Jedna strona do orientacji; szczegóły w dokumentach z §6.
+Stan na 2026-12-22, wersja 1.0.2 (1.0.1 i 1.0.2: testy pytest, nagłówki modułów i dokładniejsze opisy; metody i wyniki jak w 1.0.0). Jedna strona do orientacji; szczegóły w dokumentach z §6.
 
 **Najważniejszy wynik:** na 1216 reperach niwelacji państwowej w zachodniej NRW (pomiar niezależny od GNSS) EGMS
-pokazuje tę samą zmianę wysokości co niwelacja: nachylenie 0,96, do −140 mm w 3 lata, w nieckach znak zgodny w 100%.
-Zostaje stałe przesunięcie ok. −2 mm/rok, więc wariant główny nie spełnia 3 z 4 kryteriów zapisanych przed
+odtwarza duże zmiany wysokości: nachylenie 0,96, do −140 mm w 3 lata, w nieckach znak zgodny w 100%. Przy małych
+zmianach jest gorzej: znak zgodny w 77% reperów (|Δh| ≥ 6 mm, n = 559), poza nieckami 75%. EGMS pokazuje ok. 2 mm/rok
+więcej osiadania (−1,2 na reperach stabilnych, −1,5 w nieckach, −2,2 na pozostałych), więc wariant główny nie spełnia 3 z 4 kryteriów zapisanych przed
 obliczeniami — i tak to raportujemy. W Groningen tempo osiadania z EGMS zgadza się z GNSS w granicach 1,5 mm/rok
 dla 91% par (wydanie 2019–2023) i 99% par (2020–2024); werdykt CZĘŚCIOWO, bo kontrola na stacjach stabilnych (K3)
 nie przeszła.
@@ -38,7 +39,7 @@ naziemnego. Nie mówimy „EGMS wykrył”; mówimy „pomiar naziemny potwierdz
 |---|---|---|
 | E1: EGMS L2b 2019–2023 wobec 24 stacji GNSS osiadających i 8 stabilnych (Groningen) | K1 91% par, K2 4,7 mm, K3 2,22 mm/rok, nachylenie 0,96 | **CZĘŚCIOWO** (K3 nie) |
 | E1b: to samo na wydaniu 2020–2024 | K1 99%, K2 4,7 mm, K3 1,62 mm/rok, nachylenie 0,94; L3 pion: K1 96% | **CZĘŚCIOWO** (K3 nie) |
-| E2: EGMS L3 pion 2019–2023 wobec niwelacji, 1216 reperów (zachodnia NRW) | N1 6,0 mm, N2 77%, N3 3,7 mm, N4 −1,97 mm/rok; nachylenie 0,96; niecki: znak 100% | **3 z 4 kryteriów niespełnione** (stałe przesunięcie) |
+| E2: EGMS L3 pion 2019–2023 wobec niwelacji, 1216 reperów (zachodnia NRW) | N1 6,0 mm, N2 77%, N3 3,7 mm, N4 −1,97 mm/rok; nachylenie 0,96; niecki: znak 100% | **3 z 4 kryteriów niespełnione** (przesunięcie) |
 | E2, wariant względny (policzony po wariancie głównym) | N1 3,4 mm, N2 94%, N4 −1,00 mm/rok | spełnione, informacyjnie |
 | GNSS w zachodniej NRW | brak stacji osiadających | **nierozstrzygnięte** |
 | Pasy niepewności EGMS (rmse) | w pasie tylko 12% reperów | rmse zbyt optymistyczny (opisowo) |

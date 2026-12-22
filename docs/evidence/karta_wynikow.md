@@ -63,8 +63,11 @@ według EGMS. Pliki: `docs/showcase/levelling_summary_nrw_west_2019_2023*.csv`, 
 - **Niecki** (54 repery z \|v_niw\| ≥ 10 mm/rok): zgodność znaku 100%, nachylenie 0,98; w wariancie względnym mediana
   różnicy 2,6 mm przy ruchu 30–140 mm.
 - **Przesunięcie** grupy 307 reperów stabilnych według niwelacji: EGMS − niwelacja = −1,22 ± 0,05 mm/rok.
-- **Werdykt wariantu głównego: niespełnione N1, N2, N4.** Przyczyną jest jedno zjawisko: stałe przesunięcie ok.
-  −2 mm/rok między EGMS a układem niwelacji. Wariant względny policzono **po** obejrzeniu wariantu głównego, dlatego
+  Nie jest jednakowe: w nieckach −1,54, na pozostałych 855 reperach −2,24 mm/rok (`levelling_groups_*_relative.csv`
+  plus −1,22).
+- **Poza nieckami** (1162 repery): zgodność znaku 75% (n = 505), nachylenie 0,89.
+- **Werdykt wariantu głównego: niespełnione N1, N2, N4.** Główną przyczyną jest przesunięcie ok. −2 mm/rok między EGMS
+  a układem niwelacji. Wariant względny policzono **po** obejrzeniu wariantu głównego, dlatego
   jest raportowany obok niego i nie zmienia werdyktu. Przyczyna przesunięcia (różnica układów odniesienia) to hipoteza.
 
 Porównanie na wydaniu głównym 2020–2024: tylko 13 reperów ma dwie epoki w oknie wydania (N1 1,0 mm, N4 −0,91 mm/rok,
