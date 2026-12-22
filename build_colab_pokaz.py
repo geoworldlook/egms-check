@@ -104,6 +104,9 @@ Service) measures ground motion with the Sentinel-1 radar satellites.
 
 **Method:** for each station we take the EGMS points within 100 m. We convert the GNSS motion to the direction of the
 satellite. Then we compare the speed of motion in mm per year. We set the pass/fail limits before the calculations.
+One definition changed on the way. In our first test (release 2019–2023) criterion K3 looked at EGMS alone, and it failed
+(2.22 mm/yr, limit 1.5). For this release K3 compares EGMS with GNSS. We chose this after the first test, but before these
+calculations.
 """ + HOW_TO_RUN),
     ("code", SETUP + """
 G = region_paths(rt, CHECK_CONFIG, 'groningen')
@@ -150,6 +153,8 @@ same speed."""),
 
 - EGMS shows the subsidence above the Groningen gas field well. The GNSS stations on the ground show the same.
 - The formal result is **partial agreement**, because the check at stable stations (K3) failed, but only just.
+- The first test, on the older release 2019–2023, gave the same formal result: the rate agreed for 91% of the
+  station–track pairs (99% here), and K3 failed.
 - **Limitation:** EGMS is calibrated with a model based on GNSS stations, so this comparison is not fully independent.
   This is why the second notebook compares EGMS with levelling, which does not use GNSS.
 
@@ -221,8 +226,8 @@ There are two bands around the line (±2σ):
 difference is a few times larger than the noise the product declares (the ratio above the figure). We added the wide
 band after we saw the narrow one. Both bands are for information only and have no pass/fail limit.
 
-The points lie along the line from 0 to about −140 mm. The whole cloud is a little lower than the line: everywhere,
-EGMS shows a little more subsidence than levelling. This is why more benchmarks are inside the bands after we remove this
+The points lie along the line from 0 to about −140 mm. The whole cloud is a little lower than the line: at most
+benchmarks, EGMS shows a little more subsidence than levelling. This is why more benchmarks are inside the bands after we remove this
 common offset."""),
     ("md", """## 3. Three benchmarks over time"""),
     ("code", """#@title Benchmarks chosen by a rule: fastest subsidence, median of the bowls, one stable benchmark
@@ -278,9 +283,9 @@ shows that nobody changes. A GPS that starts at sea level shows that everybody g
 whole ferry slowly sinks. Both measurements are correct; they just have a different "zero". Levelling starts from the
 reference benchmarks of its network, and EGMS from the ETRF2000 reference frame, through GNSS.
 
-**What we know and what we only think:** we measured that the offset is the same for all stable benchmarks and that it is
-within the limit. The different "zero" of the reference frames is the most likely reason for it, but we did not test this
-(Even et al. 2024 do not give the reason either)."""),
+**What we know and what we only think:** the offset at stable benchmarks is −1.2 mm per year, within the limit. It is not
+the same everywhere: −1.5 mm per year in the bowls and −2.2 mm per year at the other benchmarks. So a different "zero" of
+the reference frames can explain only a part of it. We did not test the reason (Even et al. 2024 do not give it either)."""),
     ("md", """## 5. Results for the criteria set before the calculations"""),
     ("code", """#@title Table of criteria N1–N4: main variant and relative variant
 codes = ['N1', 'N2', 'N3', 'N4']
@@ -296,8 +301,9 @@ table(t[['Criterion', 'Limit', 'Main variant', 'Relative to stable benchmarks']]
 display(Markdown(f"EGMS offset compared with levelling, on {off['n_group']} stable benchmarks: "
                  f"**{off['offset_egms_minus_lev_mm_yr']:+.2f} ± {off['offset_se_mm_yr']:.2f} mm/yr**"))"""),
     ("md", """**How to read the table:** ✔ = the criterion passes, ✘ = it fails, — = not calculated.
-- The **main variant** compares the values directly, like Even et al. (2024). It fails N1, N2 and N4 because of a
-  constant EGMS offset, not because of scatter.
+- The **main variant** compares the values directly, like Even et al. (2024). It fails N1, N2 and N4 mainly
+  because of the EGMS offset, not because of scatter. N2: the direction is the same at 77% of the benchmarks that moved
+  by at least 6 mm (limit 90%), because small uplift often looks like subsidence in EGMS.
 - The **relative variant** (an extra check) first sets a common "zero" on benchmarks that do not move according to
   levelling. Then all calculated criteria pass. N3 is not calculated here, because these benchmarks are the reference.
 - We added the relative variant after we saw the main result, so the main result does not change."""),
@@ -352,8 +358,9 @@ display(Markdown(
   same places, the direction of motion is the same and the size is almost the same.
 - **EGMS measures the motion by itself** and does not only repeat the GNSS calibration: the bowls are much smaller
   than the grid of the calibration model.
-- **Be careful with absolute values:** EGMS has an offset of about 1–2 mm per year. For motion below about 2 mm per year,
-  and for absolute heights, you need a reference point measured on the ground.
+- **Be careful with absolute values:** EGMS has an offset of about 1–2 mm per year. Outside the bowls it shows the right
+  direction at only 75% of the benchmarks that moved by at least 6 mm. For motion below about 2 mm per year, and for
+  absolute heights, you need a reference point measured on the ground.
 - EGMS is an archive product, updated once a year. It does not detect sudden events.
 
 **What is not here:** a comparison with GNSS in NRW (there is no subsiding station in the area, so the result is

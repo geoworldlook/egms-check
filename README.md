@@ -3,18 +3,19 @@
 [![selftest](https://github.com/geoworldlook/egms-check/actions/workflows/selftest.yml/badge.svg)](https://github.com/geoworldlook/egms-check/actions/workflows/selftest.yml)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/geoworldlook/egms-check/blob/main/notebooks/EGMS_Check.ipynb)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-1.0.1-green)
+![Version](https://img.shields.io/badge/version-1.0.2-green)
 
 EGMS Check tests the [European Ground Motion Service](https://egms.land.copernicus.eu/) (EGMS, Copernicus) against
-two independent kinds of ground measurement: permanent GNSS stations and state precise levelling. EGMS shows how the
+two kinds of ground measurement: permanent GNSS stations and state precise levelling. EGMS shows how the
 ground moves all over Europe, measured by the Sentinel-1 radar satellites (InSAR, radar interferometry). The question
 is practical: can EGMS be trusted to monitor slow subsidence (the ground going down), and where does it stop working?
 The project uses only open data.
 
-**Checked against the ground:** on 1,216 levelling benchmarks in North Rhine-Westphalia (Germany), EGMS shows the same
-height change as levelling: slope 0.96, up to −140 mm in 3 years, and the same direction of motion at all 54 benchmarks
-in subsidence bowls. A constant offset of about −2 mm/yr remains, so 3 of the 4 rules fixed before computing are not
-met — and we report that. In Groningen (the Netherlands), GNSS confirms the EGMS subsidence rate within 1.5 mm/yr for
+**Checked against the ground:** on 1,216 levelling benchmarks in North Rhine-Westphalia (Germany), EGMS follows the
+large height changes: slope 0.96, up to −140 mm in 3 years, and the same direction of motion at all 54 benchmarks in
+subsidence bowls. Small changes are less certain: EGMS shows about 2 mm/yr more subsidence than levelling, so the
+direction agrees at only 77% of the 559 benchmarks that moved by at least 6 mm, and 3 of the 4 rules fixed before
+computing are not met — and we report that. In Groningen (the Netherlands), GNSS confirms the EGMS subsidence rate within 1.5 mm/yr for
 91% of station × track pairs (EGMS release 2019–2023) and 99% (release 2020–2024).
 
 ## Product card
@@ -23,11 +24,11 @@ met — and we report that. In Groningen (the Netherlands), GNSS confirms the EG
 |---|---|
 | **Problem** | EGMS is free and covers all of Europe, but a user cannot see how far its numbers can be trusted in one area. Official validation reports give results for Europe as a whole, not for a given place. |
 | **User** | People who want to use EGMS to watch slow ground motion (gas and mining areas, groundwater): for example infrastructure managers, surveyors and geological services. |
-| **Solution** | A pipeline that downloads EGMS for an area, finds independent ground measurements (GNSS stations, levelling benchmarks) and compares them with the method of the official EGMS validation. The verdict follows rules written down before computing (pre-registration). One command on a normal computer; Colab as backup. |
-| **Evidence** | Groningen (gas field): EGMS and GNSS agree within 1.5 mm/yr for 91% of pairs (2019–2023, n = 95) and 99% (2020–2024, n = 93); slope 0.96. North Rhine-Westphalia (lignite mining): 1,216 benchmarks, slope 0.96, same direction of motion in 100% of subsidence-bowl benchmarks; constant offset −1.97 mm/yr, so the pre-registered main variant fails 3 of 4 rules. Failed rules are reported as failed (see below). |
+| **Solution** | A pipeline that downloads EGMS for an area, finds ground measurements (GNSS stations, levelling benchmarks) and compares them with the method of the official EGMS validation. The verdict follows rules written down before computing (pre-registration). One command on a normal computer; Colab as backup. |
+| **Evidence** | Groningen (gas field): EGMS and GNSS agree within 1.5 mm/yr for 91% of pairs (2019–2023, n = 95) and 99% (2020–2024, n = 93); slope 0.96. North Rhine-Westphalia (lignite mining): 1,216 benchmarks, slope 0.96, same direction of motion in 100% of subsidence-bowl benchmarks and 77% of all that moved by at least 6 mm; offset −1.97 mm/yr, so the pre-registered main variant fails 3 of 4 rules. Failed rules are reported as failed (see below). |
 | **Status** | Stage A (EGMS against GNSS and levelling) runs end to end on real data. Stage B (own Sentinel-1 processing, to go beyond the yearly EGMS release) is built and tested only on synthetic data. Self-assessed technology readiness: TRL 4 (validated on real data in two regions; not yet tested with users). |
 | **Limits** | Two regions, flat terrain, slow motion (up to −140 mm in 3 years). EGMS is updated once a year: it is an archive, not an early warning. EGMS is calibrated with a GNSS model, so the GNSS check is not fully independent; the levelling check is. No statement about fast or sudden motion, landslides or single buildings. |
-| **Next** | Same rules on the next EGMS release; stage B on real data (Groningen, 2024–2026); test the cause of the −2 mm/yr offset with a protocol written before computing. |
+| **Next** | Same rules on the next EGMS release; stage B on real data (Groningen, 2024–2026); test the cause of the offset with a protocol written before computing. |
 
 ![EGMS vs levelling, western North Rhine-Westphalia: height change between the same epochs at 1,216 benchmarks](docs/showcase/nrw_west_levelling_scatter_2019_2023.png)
 
@@ -75,16 +76,19 @@ cell. There was no selection based on EGMS values.
 
 - Slope 0.96 ± 0.01 over the range −140 to +25 mm.
 - In subsidence bowls (54 benchmarks with |v| ≥ 10 mm/yr): **100% same sign**, slope 0.98.
+- Outside the bowls: 75% same sign (n = 505), slope 0.89.
+- The offset is not the same everywhere: −1.2 mm/yr at the 307 benchmarks that do not move according to levelling,
+  −1.5 in the bowls, −2.2 at the other 855.
 
-**Verdict:** EGMS shows *where* and *how much* the ground moves. A constant offset of about −2 mm/yr separates it from
-the levelling datum. The main variant was fixed in advance, so its formal verdict stays a fail; the relative variant
+**Verdict:** EGMS shows *where* the ground sinks fast and *how much*. For motion of about 2 mm/yr or less its direction
+can be wrong, because it shows about 2 mm/yr more subsidence than levelling. The main variant was fixed in advance, so its formal verdict stays a fail; the relative variant
 is reported next to it, not instead of it.
 
 ### Negative and inconclusive results
 
 - **K3 failed in both Groningen tests** (above). The verdict stays PARTIAL.
-- **3 of 4 levelling rules failed** in the main variant (above). The cause of the offset (different reference
-  frames) is a hypothesis, not tested yet.
+- **3 of 4 levelling rules failed** in the main variant (above). The cause of the offset is not tested yet;
+  different reference frames could explain only a part of it, because the offset is not the same everywhere.
 - **GNSS in western North Rhine-Westphalia: inconclusive.** No GNSS station there is subsiding and meets the quality
   rule, so K1 cannot be computed.
 - **EGMS uncertainty is too optimistic.** Only 12% of benchmarks fall inside ±2σ of the EGMS `rmse` noise band
